@@ -14,7 +14,7 @@ After installing a DBMS or IDE, the next step is to create databases using the f
 
 For additional guidance, you can view the [steps](https://github.com/denaliw-create/Hospital-Patient-Record-Analysis/blob/f1d7a8a0daeae6ffd4da99e7882dfb2482b37e71/Hospital_Patient_Records_Queries) I took to create the three databases.
 
-Next, you can use the [provided](https://github.com/denaliw-create/Hospital-Patient-Record-Analysis/blob/ecbb78a9cc11cbee80403ffc7ed57ad7264b6abe/dataset/diag_and_procedure_type.csv) [datasets](https://github.com/denaliw-create/Hospital-Patient-Record-Analysis/blob/ecbb78a9cc11cbee80403ffc7ed57ad7264b6abe/dataset/Patient_Encounter_Analysis_Raw.csv) and export the data using the .csv files that can be found there. To export the data in DataGrip, you can click the database symbol at the top of the screen to open the database explorer. From there, you can right-click on the tables you created for this project and click: **Import/Export** > **Export Data to File**
+Next, use the [provided](https://github.com/denaliw-create/Hospital-Patient-Record-Analysis/blob/ecbb78a9cc11cbee80403ffc7ed57ad7264b6abe/dataset/diag_and_procedure_type.csv) [datasets](https://github.com/denaliw-create/Hospital-Patient-Record-Analysis/blob/ecbb78a9cc11cbee80403ffc7ed57ad7264b6abe/dataset/Patient_Encounter_Analysis_Raw.csv) and export the data using the .csv files there. To export the data in DataGrip, click the database symbol at the top of the screen to open the Database Explorer. From there, you can right-click on the tables you created for this project and click: **Import/Export** > **Export Data to File**
 
 ## Tools/Applications Used: 
   * Microsoft Excel - Version 16.114
@@ -35,7 +35,7 @@ Next, you can use the [provided](https://github.com/denaliw-create/Hospital-Pati
 
 ### Diagnoses & Procedures
 - The most common diagnoses were Heart Attack and Fractured Leg, 
-  each with 67 cases. The least common was Osteoarthritis with 64 cases.
+  each with 67 cases. Osteoarthritis was the least common, with 64 cases.
 - Diagnosis counts were relatively evenly distributed across all 
   15 conditions, with a difference of only 3 cases between the most 
   and least common.
@@ -77,7 +77,38 @@ Next, you can use the [provided](https://github.com/denaliw-create/Hospital-Pati
   lowest (2.0).
 
 ### Actionable Insights
-- Due to the nature of this dataset, the data and findings may not be realistic. However, if this were a real-world dataset with genuine findings, a hospital's administrative team could investigate satisfaction scores below 5 more deeply; confounding variables not in the dataset could also affect satisfaction scores, such as how medical staff treated patients. 
+
+*Note: This dataset is synthetic, so these findings may not reflect real-world 
+patterns. The insights below show how the analysis could potentially inform decisions if 
+the same patterns appeared in real hospital data.*
+
+1. **Cardiac patients are a priority for readmission reduction.**
+   Heart Attack and Heart Disease had total and near-total readmission rates (100% and 
+   98.46%), respectively. They were also among the costliest diagnoses ($18,000 and $15,000 average). 
+   A hospital could pilot post-discharge follow-up or care-transition programs 
+   for cardiac patients, since reducing readmissions here would likely have the 
+   largest impact on both cost and patient experience.
+
+2. **Older patients may need targeted patient experience support.**
+   Satisfaction dropped sharply with age, from 5.0 for patients under 30 to 2.4 
+   for patients 70 and older. Administrators could survey older patients to find 
+   out what is driving the gap (wait times, communication, mobility, discharge 
+   instructions) and test targeted changes such as patient navigators or 
+   clearer discharge education.
+
+3. **Readmission and lower satisfaction go together.**
+   Readmitted patients averaged 3.11 satisfaction versus 3.78 for 
+   non-readmitted patients. Since readmission is already tracked, it could 
+   serve as a trigger for outreach, such as a follow-up call to readmitted 
+   patients to address concerns early.
+
+4. **Collect additional data to explain the gaps.**
+   Some of the lowest satisfaction scores (2.0) were associated with Cardiac 
+   Catheterization and CT Scan and Medication, but this dataset alone is not enough to explain 
+   why. Staff interactions, wait times, and social determinants of health 
+   (SDOH) are not captured here. Collecting them would let a hospital 
+   investigate whether cardiac patients' readmissions and low satisfaction 
+   are tied to factors like access to follow-up care or medication adherence.
 
 
 ### Dataset Limitations
